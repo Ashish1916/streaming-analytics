@@ -1,0 +1,33 @@
+[project]
+name = "streaming-analytics"
+version = "0.1.0"
+description = "Event-time windowed stream analytics with watermarks and late-event handling, sinking to DuckDB"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Ashish Kosana", email = "ashishkosana@gmail.com" }
+]
+dependencies = [
+    "duckdb>=1.1",
+]
+
+[project.scripts]
+stream = "streaming_analytics.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.7",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.19,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
